@@ -1,167 +1,648 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <title>Brendan D'Souza</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Brendan D'Souza - Software Developer">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+    <title>Brendan D'Souza — Senior Software Developer</title>
+    <meta name="description" content="Brendan D'Souza is a Senior Software Developer specializing in scalable backend systems, event-driven architectures, REST APIs, C#, .NET, and PostgreSQL.">
+    <meta property="og:title" content="Brendan D'Souza — Senior Software Developer">
+    <meta property="og:description" content="Senior Software Developer with 6+ years of experience designing, developing, and optimizing backend systems with C#, .NET, and PostgreSQL.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#090b10">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%2338bdf8' stroke-opacity='0.45' stroke-width='2'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='700' font-size='26' fill='%23f8fafc'%3EBD%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            try {
+                const stored = localStorage.getItem('theme');
+                const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+                const theme = stored || (prefersLight ? 'light' : 'dark');
+                document.documentElement.setAttribute('data-theme', theme);
+            } catch (e) {}
+        })();
+    </script>
     <link rel="stylesheet" href="css/main.css">
     <script src="javascript/app.js" defer></script>
 </head>
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- Sidebar Navigation (hidden on small screens) -->
-    <nav class="sidebar" id="sidebar">
-        <a href="#home" class="nav-link active">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-            <span>Home</span>
-        </a>
-        <a href="#experience" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            <span>Experience</span>
-        </a>
-        <a href="#skills" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
-            <span>Skills</span>
-        </a>
-        <a href="#education" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
-            <span>Education</span>
-        </a>
-        <a href="#contact" class="nav-link">
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-            <span>Contact</span>
-        </a>
-    </nav>
+    <!-- Top Navigation -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="brand" aria-label="Brendan D'Souza — Home">
+                <span class="brand-mark" aria-hidden="true">BD</span>
+                <span class="brand-name">Brendan D'Souza</span>
+            </a>
 
-    <!-- Mobile Navigation -->
-    <nav class="mobile-nav" id="mobile-nav">
-        <a href="#home">Home</a>
-        <a href="#experience">Experience</a>
-        <a href="#skills">Skills</a>
-        <a href="#education">Education</a>
-        <a href="#contact">Contact</a>
-    </nav>
+            <nav class="nav-links" aria-label="Primary navigation">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
 
-    <!-- Main Content -->
+            <div class="nav-actions">
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+                </button>
+                <a href="resume/brendan_full_time.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline nav-resume">
+                    <span>Resume</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                </a>
+                <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="icon-menu" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="20" y1="7" y2="7"></line><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="17" y2="17"></line></svg>
+                    <svg class="icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+        <!-- Mobile Drawer -->
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" hidden>
+            <a href="#about" class="mobile-link">About</a>
+            <a href="#experience" class="mobile-link">Experience</a>
+            <a href="#skills" class="mobile-link">Skills</a>
+            <a href="#education" class="mobile-link">Education</a>
+            <a href="#contact" class="mobile-link">Contact</a>
+            <a href="resume/brendan_full_time.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary mobile-resume">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download Resume</span>
+            </a>
+        </nav>
+    </header>
+
     <main id="main">
 
         <!-- Hero Section -->
-        <header class="hero" id="home">
-            <h1>Brendan D'Souza</h1>
-            <p class="subtitle">Software Developer</p>
-        </header>
+        <section class="hero" id="home">
+            <div class="hero-bg" aria-hidden="true">
+                <div class="hero-grid-pattern"></div>
+                <div class="hero-glow hero-glow-1"></div>
+                <div class="hero-glow hero-glow-2"></div>
+            </div>
+
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <div class="eyebrow">
+                            <span class="status-dot" aria-hidden="true"></span>
+                            <span>Senior Software Developer · Toronto, ON</span>
+                        </div>
+                        <h1>Brendan D'Souza</h1>
+                        <p class="hero-lead">
+                            Designing, building, and optimizing scalable backend systems with
+                            <strong>C#</strong>, <strong>.NET</strong>, and <strong>PostgreSQL</strong>.
+                            Focused on event-driven APIs, resilient third-party integrations, clean architecture, and mentoring engineers.
+                        </p>
+
+                        <div class="hero-cta">
+                            <a href="resume/brendan_full_time.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                                <span>Download Resume</span>
+                            </a>
+                            <a href="#contact" class="btn btn-secondary">
+                                <span>Get in Touch</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                            </a>
+                        </div>
+
+                        <div class="hero-socials">
+                            <a href="https://github.com/brendandsouza" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" class="social-pill">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                                <span>GitHub</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/brendan-d-souza-2a0b3b14a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" class="social-pill">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                                <span>LinkedIn</span>
+                            </a>
+                            <a href="mailto:brendan_dsouza@hotmail.com" aria-label="Send email" class="social-pill">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Email</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Stylized Engineering Snapshot Card -->
+                    <aside class="hero-visual" aria-label="Engineering architecture snapshot">
+                        <div class="snapshot-card">
+                            <div class="snapshot-header">
+                                <div class="window-dots" aria-hidden="true">
+                                    <span></span><span></span><span></span>
+                                </div>
+                                <span class="snapshot-filename">architecture-snapshot</span>
+                                <span class="snapshot-badge">geotab</span>
+                            </div>
+
+                            <div class="snapshot-body">
+                                <div class="pipeline-block">
+                                    <div class="pipeline-label">
+                                        <span class="badge-muted">Before</span>
+                                        <span class="mono-dim">Polling · ~7.5 min avg latency</span>
+                                    </div>
+                                    <div class="pipeline-row">
+                                        <span class="node">External System</span>
+                                        <span class="connector dashed" aria-hidden="true">⋯ poll ⋯</span>
+                                        <span class="node">Backend</span>
+                                    </div>
+                                </div>
+
+                                <div class="pipeline-divider" aria-hidden="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                                    <span>Event-driven redesign</span>
+                                </div>
+
+                                <div class="pipeline-block active">
+                                    <div class="pipeline-label">
+                                        <span class="badge-accent">After</span>
+                                        <span class="mono-accent">Push REST API · Near-instant</span>
+                                    </div>
+                                    <div class="pipeline-row">
+                                        <span class="node node-accent">Partner Push</span>
+                                        <span class="connector solid" aria-hidden="true">──▶</span>
+                                        <span class="node node-accent">REST API</span>
+                                        <span class="connector solid" aria-hidden="true">──▶</span>
+                                        <span class="node node-accent">PostgreSQL</span>
+                                    </div>
+                                </div>
+
+                                <div class="snapshot-meta">
+                                    <div class="meta-line">
+                                        <span class="meta-key">stack</span>
+                                        <span class="meta-val">C# · .NET · PostgreSQL · Docker · GCP</span>
+                                    </div>
+                                    <div class="meta-line">
+                                        <span class="meta-key">quality</span>
+                                        <span class="meta-val">XUnit · WireMock · SOLID · +50% coverage</span>
+                                    </div>
+                                    <div class="meta-line">
+                                        <span class="meta-key">focus</span>
+                                        <span class="meta-val">Microservices · OData · Mentorship</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+                <!-- Highlight Metrics Strip -->
+                <div class="metrics-strip reveal">
+                    <div class="metric-item">
+                        <span class="metric-value" id="years-exp">6+ yrs</span>
+                        <span class="metric-label">Production Backend Experience</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">7.5m → Instant</span>
+                        <span class="metric-label">Update Latency Reduction</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">+50%</span>
+                        <span class="metric-label">Integration Test Coverage Gain</span>
+                    </div>
+                    <div class="metric-item">
+                        <span class="metric-value">B.A.Sc.</span>
+                        <span class="metric-label">Computer Engineering, UWaterloo</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About / Engineering Focus -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">About</span>
+                    <h2>Backend engineering built for reliability and scale</h2>
+                    <p class="section-subtitle">
+                        Senior Software Developer at Geotab with a proven track record leading process improvements,
+                        integrating complex business requirements across external platforms, and raising code quality
+                        through pragmatic refactoring and best practices.
+                    </p>
+                </div>
+
+                <div class="pillars-grid">
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"></path></svg>
+                        </div>
+                        <h3>Event-Driven Architecture</h3>
+                        <p>
+                            Led the transition from polling-based workflows to push-based event-driven APIs,
+                            cutting average data update latency from 7.5 minutes to near-instant.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" x2="6.01" y1="6" y2="6"></line><line x1="6" x2="6.01" y1="18" y2="18"></line></svg>
+                        </div>
+                        <h3>API &amp; Integration Design</h3>
+                        <p>
+                            Designs REST controllers, resilient HTTP clients, and OData integrations while partnering
+                            with product managers and cross-functional teams from API spec to end-to-end delivery.
+                        </p>
+                    </article>
+
+                    <article class="pillar-card reveal">
+                        <div class="pillar-icon" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                        </div>
+                        <h3>Code Quality &amp; Mentorship</h3>
+                        <p>
+                            Refactors legacy systems toward SOLID design patterns, grows automated integration test suites
+                            with XUnit and WireMock, and mentors junior developers through biweekly knowledge sharing.
+                        </p>
+                    </article>
+                </div>
+            </div>
+        </section>
 
         <!-- Experience Section -->
-        <section class="section" id="experience">
+        <section class="section section-alt" id="experience">
             <div class="container">
-                <h2>Experience</h2>
-                <div class="section-divider"></div>
-
-                <div class="experience-card">
-                    <a href="https://www.geotab.com/" target="_blank" rel="noopener noreferrer">
-                        <h3>Geotab Inc.</h3>
-                    </a>
-                    <span class="date">June 2020 - Present</span>
-                    <p class="role">Software Developer</p>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Experience</span>
+                    <h2>Career timeline</h2>
+                    <p class="section-subtitle">
+                        Building production backend services, integrations, and automated testing across enterprise platforms.
+                    </p>
                 </div>
 
-                <div class="experience-card">
-                    <a href="https://www.thomsonreuters.com/" target="_blank" rel="noopener noreferrer">
-                        <h3>Thomson Reuters</h3>
-                    </a>
-                    <span class="date">September 2019 - December 2019</span>
-                    <p class="role">Software Developer Intern</p>
+                <div class="timeline">
+                    <!-- Geotab -->
+                    <article class="timeline-item current reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="exp-card">
+                            <div class="exp-header">
+                                <div>
+                                    <div class="exp-title-row">
+                                        <h3>
+                                            <a href="https://www.geotab.com/" target="_blank" rel="noopener noreferrer">
+                                                Geotab Inc.
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                                            </a>
+                                        </h3>
+                                        <span class="current-badge">Current</span>
+                                    </div>
+                                    <p class="exp-role">Senior Software Developer</p>
+                                </div>
+                                <span class="exp-date">June 2020 – Present</span>
+                            </div>
+
+                            <ul class="exp-bullets">
+                                <li>
+                                    <strong>Event-driven redesign:</strong> Transitioned external system integrations from polling to push-based REST API endpoints, reducing average data update latency from 7.5 minutes to near-instant.
+                                </li>
+                                <li>
+                                    <strong>Architecture &amp; refactoring:</strong> Refactored legacy codebases using established design patterns and SOLID principles to improve scalability, maintainability, and testability.
+                                </li>
+                                <li>
+                                    <strong>Third-party integrations:</strong> Collaborated with cross-functional teams and product managers on logistics integrations, authoring API design documents and driving end-to-end testing.
+                                </li>
+                                <li>
+                                    <strong>API &amp; client engineering:</strong> Built REST API controllers, HTTP clients, and an OData HTTP client to streamline communication with external systems.
+                                </li>
+                                <li>
+                                    <strong>Automated testing:</strong> Delivered a comprehensive integration test suite using XUnit and WireMock, increasing code coverage by over 50%.
+                                </li>
+                                <li>
+                                    <strong>Technical mentorship:</strong> Mentored a junior developer on third-party integrations through biweekly knowledge-sharing sessions and task delegation.
+                                </li>
+                            </ul>
+
+                            <div class="tag-row">
+                                <span class="mini-tag">C#</span>
+                                <span class="mini-tag">.NET</span>
+                                <span class="mini-tag">PostgreSQL</span>
+                                <span class="mini-tag">REST APIs</span>
+                                <span class="mini-tag">OData</span>
+                                <span class="mini-tag">XUnit</span>
+                                <span class="mini-tag">WireMock</span>
+                                <span class="mini-tag">Docker</span>
+                                <span class="mini-tag">GCP</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Thomson Reuters -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="exp-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3>
+                                        <a href="https://www.thomsonreuters.com/" target="_blank" rel="noopener noreferrer">
+                                            Thomson Reuters
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                                        </a>
+                                    </h3>
+                                    <p class="exp-role">Software Developer Intern</p>
+                                </div>
+                                <span class="exp-date">Sept – Dec 2019</span>
+                            </div>
+
+                            <ul class="exp-bullets">
+                                <li>
+                                    <strong>Data ingestion POC:</strong> Built a proof of concept importing data from HTTP endpoints into Alteryx using Python and JavaScript.
+                                </li>
+                                <li>
+                                    <strong>API security:</strong> Enhanced an internal Java security library to implement API authorization, strengthening product security.
+                                </li>
+                            </ul>
+
+                            <div class="tag-row">
+                                <span class="mini-tag">Python</span>
+                                <span class="mini-tag">JavaScript</span>
+                                <span class="mini-tag">Java</span>
+                                <span class="mini-tag">HTTP APIs</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Ultimate Software -->
+                    <article class="timeline-item reveal">
+                        <div class="timeline-marker" aria-hidden="true"></div>
+                        <div class="exp-card">
+                            <div class="exp-header">
+                                <div>
+                                    <h3>
+                                        <a href="https://www.ukg.com/" target="_blank" rel="noopener noreferrer">
+                                            Ultimate Software
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                                        </a>
+                                    </h3>
+                                    <p class="exp-role">Full Stack Software Developer Intern &amp; Test Engineer Intern</p>
+                                </div>
+                                <span class="exp-date">Jan – Dec 2018</span>
+                            </div>
+
+                            <ul class="exp-bullets">
+                                <li>
+                                    <strong>Full stack delivery:</strong> Developed features and resolved bugs across the stack using Java and AngularJS (Sept – Dec 2018).
+                                </li>
+                                <li>
+                                    <strong>Test automation:</strong> Built a Selenium and JUnit5 testing framework to speed up UI testing and reduce manual QA effort (Jan – Apr 2018).
+                                </li>
+                            </ul>
+
+                            <div class="tag-row">
+                                <span class="mini-tag">Java</span>
+                                <span class="mini-tag">AngularJS</span>
+                                <span class="mini-tag">Selenium</span>
+                                <span class="mini-tag">JUnit5</span>
+                            </div>
+                        </div>
+                    </article>
                 </div>
 
-                <div class="experience-card">
-                    <a href="https://www.ukg.com/" target="_blank" rel="noopener noreferrer">
-                        <h3>Ultimate Software</h3>
+                <div class="resume-callout reveal">
+                    <div class="resume-callout-text">
+                        <h3>Want the printable version?</h3>
+                        <p>Download my full resume PDF for an at-a-glance summary of experience and technical skills.</p>
+                    </div>
+                    <a href="resume/brendan_full_time.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Download Resume</span>
                     </a>
-                    <span class="date">January 2018 - December 2018</span>
-                    <p class="role">Full Stack Developer / Test Engineer Intern</p>
                 </div>
-
-                <a href="resume/brendan_full_time.pdf" target="_blank" class="btn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                    Download Resume
-                </a>
             </div>
         </section>
 
         <!-- Skills Section -->
-        <section class="section section-alt" id="skills">
+        <section class="section" id="skills">
             <div class="container">
-                <h2>Skills</h2>
-                <div class="section-divider"></div>
-                <div class="skills-grid">
-                    <span class="skill-tag">C#</span>
-                    <span class="skill-tag">.NET</span>
-                    <span class="skill-tag">PostgreSQL</span>
-                    <span class="skill-tag">TypeScript</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">REST APIs</span>
-                    <span class="skill-tag">Docker</span>
-                    <span class="skill-tag">GCP</span>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Technical Skills</span>
+                    <h2>Tools &amp; technologies</h2>
+                    <p class="section-subtitle">
+                        Broad full-lifecycle engineering toolkit anchored in backend systems, API design, and automated testing.
+                    </p>
+                </div>
+
+                <div class="skills-toolbar reveal">
+                    <div class="filter-group" role="tablist" aria-label="Filter skills by category">
+                        <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+                        <button type="button" class="filter-btn" data-filter="languages" role="tab" aria-selected="false">Languages</button>
+                        <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; Data</button>
+                        <button type="button" class="filter-btn" data-filter="architecture" role="tab" aria-selected="false">Architecture &amp; Cloud</button>
+                        <button type="button" class="filter-btn" data-filter="tooling" role="tab" aria-selected="false">Testing &amp; Tooling</button>
+                    </div>
+                    <div class="skill-legend">
+                        <span class="legend-dot" aria-hidden="true"></span>
+                        <span>Core daily stack</span>
+                    </div>
+                </div>
+
+                <div class="skills-bento" id="skills-grid">
+                    <!-- Languages -->
+                    <article class="skill-card reveal" data-category="languages">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+                            </div>
+                            <h3>Programming Languages</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill skill-core">C#</span>
+                            <span class="skill-pill skill-core">SQL</span>
+                            <span class="skill-pill skill-core">TypeScript</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">Java</span>
+                            <span class="skill-pill">Golang</span>
+                        </div>
+                    </article>
+
+                    <!-- Backend & Data -->
+                    <article class="skill-card reveal" data-category="backend">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+                            </div>
+                            <h3>Backend, APIs &amp; Data</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill skill-core">.NET</span>
+                            <span class="skill-pill skill-core">PostgreSQL</span>
+                            <span class="skill-pill skill-core">REST APIs</span>
+                            <span class="skill-pill">OData</span>
+                            <span class="skill-pill">HTTP Clients</span>
+                            <span class="skill-pill">FastAPI</span>
+                            <span class="skill-pill">Angular</span>
+                        </div>
+                    </article>
+
+                    <!-- Architecture & Cloud -->
+                    <article class="skill-card reveal" data-category="architecture">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+                            </div>
+                            <h3>Architecture &amp; Cloud</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill skill-core">Docker</span>
+                            <span class="skill-pill skill-core">Google Cloud Platform</span>
+                            <span class="skill-pill">Event-Driven Architecture</span>
+                            <span class="skill-pill">Microservices</span>
+                            <span class="skill-pill">Design Patterns</span>
+                            <span class="skill-pill">SOLID Principles</span>
+                        </div>
+                    </article>
+
+                    <!-- Testing & Tooling -->
+                    <article class="skill-card reveal" data-category="tooling">
+                        <div class="skill-card-head">
+                            <div class="skill-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
+                            </div>
+                            <h3>Testing, Ops &amp; Tooling</h3>
+                        </div>
+                        <div class="skill-tags">
+                            <span class="skill-pill skill-core">XUnit</span>
+                            <span class="skill-pill skill-core">WireMock</span>
+                            <span class="skill-pill">Selenium</span>
+                            <span class="skill-pill">JUnit5</span>
+                            <span class="skill-pill">Git</span>
+                            <span class="skill-pill">GitLab</span>
+                            <span class="skill-pill">GitHub</span>
+                            <span class="skill-pill">Postman</span>
+                            <span class="skill-pill">Insomnia</span>
+                            <span class="skill-pill">pgAdmin</span>
+                            <span class="skill-pill">PagerDuty</span>
+                            <span class="skill-pill">JIRA</span>
+                            <span class="skill-pill">Rider</span>
+                            <span class="skill-pill">IntelliJ</span>
+                            <span class="skill-pill">Visual Studio</span>
+                            <span class="skill-pill">VS Code</span>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
 
         <!-- Education Section -->
-        <section class="section" id="education">
+        <section class="section section-alt" id="education">
             <div class="container">
-                <h2>Education</h2>
-                <div class="section-divider"></div>
-
-                <div class="education-item">
-                    <h3>Bachelor of Applied Science, Honours Computer Engineering</h3>
-                    <h4>University of Waterloo</h4>
-                    <span class="date">2015 - 2020</span>
+                <div class="section-header reveal">
+                    <span class="section-eyebrow">Education</span>
+                    <h2>Academic background</h2>
                 </div>
+
+                <article class="education-card reveal">
+                    <div class="edu-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c0 2 2 3 6 3s6-1 6-3v-5"></path></svg>
+                    </div>
+                    <div class="edu-body">
+                        <div class="edu-top">
+                            <h3>University of Waterloo</h3>
+                            <span class="exp-date">2015 – 2020</span>
+                        </div>
+                        <p class="edu-degree">Bachelor of Applied Science, Honours Computer Engineering</p>
+                        <p class="edu-note">Waterloo, Ontario, Canada</p>
+                    </div>
+                </article>
             </div>
         </section>
 
         <!-- Contact Section -->
-        <section class="section section-alt" id="contact">
+        <section class="section" id="contact">
             <div class="container">
-                <h2>Contact Me</h2>
-                <div class="section-divider"></div>
+                <div class="contact-card reveal">
+                    <div class="contact-intro">
+                        <span class="section-eyebrow">Contact</span>
+                        <h2>Let's connect</h2>
+                        <p>
+                            Always happy to chat about backend engineering, distributed systems, API architecture,
+                            or interesting opportunities. Reach out directly by email or connect on LinkedIn.
+                        </p>
+                        <div class="contact-actions">
+                            <a href="mailto:brendan_dsouza@hotmail.com" class="btn btn-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                                <span>Send Email</span>
+                            </a>
+                            <button type="button" class="btn btn-secondary" id="copy-email" data-email="brendan_dsouza@hotmail.com">
+                                <svg class="icon-copy" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                                <svg class="icon-check" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+                                <span id="copy-email-label">Copy Email</span>
+                            </button>
+                        </div>
+                        <span class="sr-only" id="copy-status" aria-live="polite"></span>
+                    </div>
 
-                <div class="contact-list">
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                        <span>Toronto, Ontario, Canada</span>
-                    </div>
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                        <span>905-466-1285</span>
-                    </div>
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        <a href="mailto:brendan_dsouza@hotmail.com">brendan_dsouza@hotmail.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                        <a href="https://www.linkedin.com/in/brendan-d-souza-2a0b3b14a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <div class="contact-details">
+                        <div class="detail-row">
+                            <div class="detail-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            </div>
+                            <div>
+                                <span class="detail-label">Location</span>
+                                <span class="detail-value">Toronto, Ontario, Canada</span>
+                            </div>
+                        </div>
+
+                        <a class="detail-row detail-link" href="mailto:brendan_dsouza@hotmail.com">
+                            <div class="detail-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            </div>
+                            <div>
+                                <span class="detail-label">Email</span>
+                                <span class="detail-value">brendan_dsouza@hotmail.com</span>
+                            </div>
+                        </a>
+
+                        <a class="detail-row detail-link" href="tel:+19054661285">
+                            <div class="detail-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            </div>
+                            <div>
+                                <span class="detail-label">Phone</span>
+                                <span class="detail-value">(905) 466-1285</span>
+                            </div>
+                        </a>
+
+                        <a class="detail-row detail-link" href="https://www.linkedin.com/in/brendan-d-souza-2a0b3b14a" target="_blank" rel="noopener noreferrer">
+                            <div class="detail-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+                            </div>
+                            <div>
+                                <span class="detail-label">LinkedIn</span>
+                                <span class="detail-value">linkedin.com/in/brendan-d-souza-2a0b3b14a</span>
+                            </div>
+                        </a>
+
+                        <a class="detail-row detail-link" href="https://github.com/brendandsouza" target="_blank" rel="noopener noreferrer">
+                            <div class="detail-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                            </div>
+                            <div>
+                                <span class="detail-label">GitHub</span>
+                                <span class="detail-value">github.com/brendandsouza</span>
+                            </div>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- Footer -->
-        <footer class="footer">
-            <div class="social-links">
-                <a href="https://www.linkedin.com/in/brendan-d-souza-2a0b3b14a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-                </a>
-                <a href="https://github.com/brendandsouza" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                </a>
-            </div>
-        </footer>
-
     </main>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p class="footer-copy">© <span id="current-year">2026</span> Brendan D'Souza · Senior Software Developer</p>
+            <div class="footer-links">
+                <a href="#home">Back to top</a>
+                <a href="resume/brendan_full_time.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+                <a href="https://github.com/brendandsouza" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/brendan-d-souza-2a0b3b14a" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>
